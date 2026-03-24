@@ -1,122 +1,180 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const ArtStoreApp());
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class ArtStoreApp extends StatelessWidget {
+  const ArtStoreApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'ArtStore',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
+        primarySwatch: Colors.blueGrey,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const GaleriaArtStore(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class GaleriaArtStore extends StatelessWidget {
+  const GaleriaArtStore({super.key});
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+  // Lista de los 14 productos de ArtStore
+  final List<Map<String, String>> productos = const [
+    {'titulo': 'Óleo Profesional', 'subtitulo': 'Tubo 200ml', 'estrellas': '5', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/oleo1.jpg'},
+    {'titulo': 'Caballete Pino', 'subtitulo': 'Altura Ajustable', 'estrellas': '4', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/caballete.PNG'},
+    {'titulo': 'Set Acuarelas', 'subtitulo': '24 Colores Vivid', 'estrellas': '5', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/acuarelas.PNG'},
+    {'titulo': 'Pinceles Kolinsky', 'subtitulo': 'Pelo Natural', 'estrellas': '5', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/pinceles.jpg'},
+    {'titulo': 'Block Sketchbook', 'subtitulo': 'A4 180g/m²', 'estrellas': '4', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/Sketch.PNG'},
+    {'titulo': 'Lápices Grafito', 'subtitulo': 'Graduación 12pk', 'estrellas': '5', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/lapices.PNG'},
+    {'titulo': 'Lienzo Imprimado', 'subtitulo': '60x40 cm Tela', 'estrellas': '4', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/lienzo.PNG'},
+    {'titulo': 'Paleta Cerámica', 'subtitulo': 'Fácil de Limpiar', 'estrellas': '3', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/paleta.PNG'},
+    {'titulo': 'Goma Moldeable', 'subtitulo': 'Para Carboncillo', 'estrellas': '5', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/goma%20moldeable.PNG'},
+    {'titulo': 'Barniz Mate', 'subtitulo': 'Spray Protector', 'estrellas': '4', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/baniz.PNG'},
+    {'titulo': 'Estuche Tiralíneas', 'subtitulo': 'Puntas de Precisión', 'estrellas': '5', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/estuche%20tiralineas.PNG'},
+    {'titulo': 'Espátulas Metal', 'subtitulo': 'Mezcla y Textura', 'estrellas': '4', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/espatulas.PNG'},
+    {'titulo': 'Tinta China', 'subtitulo': 'Negro Profundo', 'estrellas': '5', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/tinta%20china.PNG'},
+    {'titulo': 'Maniquí Madera', 'subtitulo': 'Anatomía 30cm', 'estrellas': '4', 'url': 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/maniqui%20madera.PNG'},
+  ];
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
+      
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+        toolbarHeight: 120,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        flexibleSpace: Stack(
+          children: [
+            // Fondo con textura de GitHub (encerrado en verde)
+            Positioned.fill(
+              child: Image.network(
+                'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/header.PNG',
+                fit: BoxFit.cover,
+              ),
+            ),
+            // Sombra sutil para legibilidad
+            Container(color: Colors.black.withOpacity(0.3)),
+            
+            // Contenido: Logo y Texto
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // NUEVO LOGO GRANDE (logoB.PNG)
+                    Image.network(
+                      'https://raw.githubusercontent.com/Carrasco07/Imagenes_Flutter/refs/heads/main/logo%20%20Elii.png',
+                      height: 90, 
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(width: 15),
+                    // TEXTO ACOMODADO (Encerrado en amarillo)
+                    const Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'ArtStore',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 32,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -0.5,
+                            shadows: [Shadow(blurRadius: 12, color: Colors.black45)],
+                          ),
+                        ),
+                        Text(
+                          'Suministros para Profesionales',
+                          style: TextStyle(
+                            color: Colors.white70, // CORREGIDO: white70 en lugar de whiteEightySeven
+                            fontSize: 12,
+                            fontWeight: FontWeight.w300,
+                            letterSpacing: 4.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
+      
+      body: GridView.builder(
+        padding: const EdgeInsets.all(16),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, 
+          childAspectRatio: 0.65, // 2 columnas x 7 filas
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
+        itemCount: productos.length,
+        itemBuilder: (context, index) {
+          final item = productos[index];
+          return Card(
+            elevation: 4,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
+                    child: Image.network(
+                      item['url']!,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        color: Colors.grey[200],
+                        child: const Icon(Icons.palette_outlined, color: Colors.blueGrey, size: 40),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item['titulo']!,
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        item['subtitulo']!,
+                        style: TextStyle(color: Colors.grey[600], fontSize: 11),
+                      ),
+                      const SizedBox(height: 5),
+                      Row(
+                        children: List.generate(5, (starIndex) {
+                          return Icon(
+                            Icons.star_rounded,
+                            color: starIndex < int.parse(item['estrellas']!) 
+                                ? Colors.amber 
+                                : Colors.grey[300],
+                            size: 16,
+                          );
+                        }),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
